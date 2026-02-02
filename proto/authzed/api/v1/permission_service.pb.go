@@ -789,8 +789,11 @@ type WriteRelationshipsRequest struct {
 	// If specified, this metadata will be supplied in the WatchResponse for the updates associated with this
 	// transaction.
 	OptionalTransactionMetadata *structpb.Struct `protobuf:"bytes,3,opt,name=optional_transaction_metadata,json=optionalTransactionMetadata,proto3" json:"optional_transaction_metadata,omitempty"`
-	unknownFields               protoimpl.UnknownFields
-	sizeCache                   protoimpl.SizeCache
+	// idempotency_key is an optional field used to ensure idempotent write operations.
+	// When provided, the same key with the same request will return the same result (ZedToken).
+	IdempotencyKey string `protobuf:"bytes,4,opt,name=idempotency_key,json=idempotencyKey,proto3" json:"idempotency_key,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *WriteRelationshipsRequest) Reset() {
@@ -842,6 +845,13 @@ func (x *WriteRelationshipsRequest) GetOptionalTransactionMetadata() *structpb.S
 		return x.OptionalTransactionMetadata
 	}
 	return nil
+}
+
+func (x *WriteRelationshipsRequest) GetIdempotencyKey() string {
+	if x != nil {
+		return x.IdempotencyKey
+	}
+	return ""
 }
 
 type WriteRelationshipsResponse struct {
